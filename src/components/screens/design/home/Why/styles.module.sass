@@ -122,7 +122,9 @@
 	background: #ce2421
 
 .title
-	min-height: 37.5px
+	display: flex
+	flex-direction: column
+	min-height: 75px
 	margin: 0
 	font-family: var(--font-montserrat-medium), var(--font-montserrat-arm), sans-serif
 	font-size: 30px
@@ -132,6 +134,8 @@
 	letter-spacing: -0.6px
 	white-space: normal
 	overflow-wrap: break-word
+	> span
+		display: block
 
 .description
 	min-height: 22.75px

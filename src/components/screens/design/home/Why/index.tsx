@@ -15,6 +15,20 @@ import styles from './styles.module.sass';
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** Split a card title into two visual lines for am/en/ru. */
+const renderTwoLineTitle = (title: string) => {
+    const words = title.trim().split(/\s+/).filter(Boolean);
+    if (words.length < 2) return title;
+
+    const mid = Math.ceil(words.length / 2);
+    return (
+        <>
+            <span>{words.slice(0, mid).join(' ')}</span>
+            <span>{words.slice(mid).join(' ')}</span>
+        </>
+    );
+};
+
 const renderWhySecondLine = (text: string, emphasisWord: string) => {
     if (!text) return null;
 
@@ -91,7 +105,7 @@ const Why = ({ section }: Readonly<Props>) => {
                                 <span className={cn(styles.number, designFont.mono)}>{item.number}</span>
                                 <span className={styles.rule} aria-hidden />
                             </div>
-                            <h3 className={styles.title}>{item.title}</h3>
+                            <h3 className={styles.title}>{renderTwoLineTitle(item.title || '')}</h3>
                             <p className={styles.description}>{item.description}</p>
                         </li>
                     ))}
