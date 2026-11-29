@@ -10,12 +10,12 @@ const aboutPageSchemaDesign = {
     name: 'about-page-design',
     type: 'document',
     title: 'About',
-    description: 'Design Studio about page — headline, portrait, and story sections.',
+    description: 'Design Studio about page — headline, portrait, and story sections. Russian headline lines come from locales/about-page; English and Armenian use the fields below.',
     icon: UserIcon,
     fields: [
         localizedString('Eyebrow', 'eyebrow'),
-        localizedString('Headline line 1', 'line_1'),
-        localizedString('Headline line 2 (italic)', 'line_2'),
+        localizedString('Headline line 1', 'line_1', 'string'),
+        localizedString('Headline line 2 (italic)', 'line_2', 'string'),
         localizedString('Intro', 'intro', 'text'),
         {
             name: 'image',

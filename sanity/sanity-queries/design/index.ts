@@ -313,13 +313,10 @@ interface CONTACT_US_DESIGN_QUERYResult {
     social_links: SOCIAL_LINK[];
     logo?: Asset;
     eyebrow?: string;
-    line_1?: string;
-    line_2?: string;
     form_title?: string;
     hours?: string;
     brand_line_1?: string;
     brand_line_2?: string;
-    tagline?: string;
     map_links?: MAP_LINK[];
 };
 

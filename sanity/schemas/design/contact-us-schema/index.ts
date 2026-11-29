@@ -28,9 +28,7 @@ const contactUsSchemaDesign = {
         { name: 'social', title: '4. Social' },
     ],
     fields: [
-        { ...localizedString('Eyebrow', 'eyebrow', 'string', 'Small line above the title.'), group: 'page' },
-        { ...localizedString('Headline line 1', 'line_1'), group: 'page' },
-        { ...localizedString('Headline line 2 (italic)', 'line_2'), group: 'page' },
+        { ...localizedString('Eyebrow', 'eyebrow', 'string', 'Small line above the contact title. The main “Contact / with us” headline comes from locales/contact-page, not Sanity.'), group: 'page' },
         { ...localizedString('Form title', 'form_title', 'string', 'The heading above the form, for example Feedback.'), group: 'page' },
         { ...localizedString('Hours', 'hours', 'string', 'Opening hours on the contact page, for example 10:00 – 21:00 Monday–Saturday.'), group: 'contact' },
         {
@@ -72,8 +70,7 @@ const contactUsSchemaDesign = {
             fields: [{ name: 'alt', title: 'Alternative text', type: 'string' }],
         },
         { ...localizedString('Brand line 1', 'brand_line_1', 'string', 'First line next to the logo, for example ART HOUSE.'), group: 'brand' },
-        { ...localizedString('Brand line 2', 'brand_line_2', 'string', 'Second line next to the logo, for example DESIGN STUDIO.'), group: 'brand' },
-        { ...localizedString('Footer tagline', 'tagline', 'text', 'Optional. Up to three lines under the footer logo, separated by line breaks. If empty, locales/footer-design tagline-line-1–3 are used.'), group: 'brand' },
+        { ...localizedString('Brand line 2', 'brand_line_2', 'string', 'Second line next to the logo, for example DESIGN STUDIO. Footer tagline lines come from locales/footer-design.'), group: 'brand' },
         {
             name: 'social_links',
             type: 'array',

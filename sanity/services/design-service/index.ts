@@ -298,13 +298,10 @@ export const SOCIAL_QUERY = `
     logo,
     "address": address[$language],
     "eyebrow": eyebrow[$language],
-    "line_1": line_1[$language],
-    "line_2": line_2[$language],
     "form_title": form_title[$language],
     "hours": hours[$language],
     "brand_line_1": brand_line_1[$language],
     "brand_line_2": brand_line_2[$language],
-    "tagline": tagline[$language],
     "map_links": map_links[] {
         _key,
         name,
