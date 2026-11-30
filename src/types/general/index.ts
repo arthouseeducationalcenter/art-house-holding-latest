@@ -78,6 +78,7 @@ interface Toolbar {
 
 interface Images {
     zoom: boolean;
+    initialSize?: 'fit' | 'cover' | 'full' | 'max';
 };
 
 export interface Options {

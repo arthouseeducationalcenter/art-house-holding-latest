@@ -12,7 +12,10 @@ import { options } from '@/src/components/components/fancybox/options';
 import { designFont } from '@/src/constants/font';
 import { keepWords } from '@/src/components/screens/design/keepWords';
 import { urlForImage } from '@/sanity/imageUrlBuilder';
-import { getPortfolioItemKey } from '@/src/utils/portfolio-item-key';
+import {
+    getPortfolioItemKey,
+    getPortfolioItemKeyFromLocation,
+} from '@/src/utils/portfolio-item-key';
 
 import cn from 'classnames';
 
@@ -37,45 +40,44 @@ const renderGalleryTitle = (title: string) => {
 
 interface Props {
     data: COURSES_DESIGN_QUERYResult;
+    initialKey?: string | null;
 };
 
-const resolvePortfolioKey = (
-    searchParams: ReturnType<typeof useSearchParams>,
+const pickPortfolio = (
     portfolios: PORTFOLIO[] | undefined,
+    key: string | null,
 ) => {
-    const fromUrl = getPortfolioItemKey(searchParams);
-    if (fromUrl) return fromUrl;
-
-    if (typeof window !== 'undefined') {
-        const stored = localStorage.getItem('name');
-        if (stored) return stored;
-    }
-
-    return portfolios?.[0]?._key ?? null;
+    if (!portfolios?.length) return [];
+    const match = key ? portfolios.find((item) => item._key === key) : undefined;
+    return match ? [match] : [portfolios[0]];
 };
 
-const Home = ({ data }: Readonly<Props>) => {
+const Home = ({ data, initialKey = null }: Readonly<Props>) => {
     const searchParams = useSearchParams();
-    const [portfolio, setPortfolio] = useState<PORTFOLIO[]>(() => {
-        const key = resolvePortfolioKey(searchParams, data.portfolios);
-        const match = data.portfolios?.find((item) => item._key === key);
-        if (match) return [match];
-        return data.portfolios?.[0] ? [data.portfolios[0]] : [];
-    });
+    const [portfolio, setPortfolio] = useState<PORTFOLIO[]>(() =>
+        pickPortfolio(data.portfolios, initialKey || getPortfolioItemKey(searchParams)),
+    );
 
     useEffect(() => {
-        const key = resolvePortfolioKey(searchParams, data.portfolios);
-        if (!key) return;
+        let key = getPortfolioItemKeyFromLocation(searchParams) || initialKey;
 
-        if (typeof window !== 'undefined') {
-            localStorage.setItem('name', key);
+        if (!key) {
+            key = localStorage.getItem('name');
         }
 
-        const filtered = data.portfolios?.filter((item) => item._key === key) || [];
+        if (!key) {
+            key = data.portfolios?.[0]?._key ?? null;
+        }
+
+        if (!key) return;
+
+        localStorage.setItem('name', key);
+
+        const filtered = pickPortfolio(data.portfolios, key);
         if (filtered.length) {
             setPortfolio(filtered);
         }
-    }, [searchParams, data.portfolios]);
+    }, [searchParams, data.portfolios, initialKey]);
 
     const current = portfolio[0];
     if (!current) return null;
@@ -132,23 +134,26 @@ const GalleryRow = ({ works }: { works: WORK }) => {
                     <Fancybox options={options}>
                         <div className={styles.track}>
                             {shots.map((image, index) => {
-                                const path = urlForImage(image, 900);
-                                if (!path?.src) return null;
+                                const thumb = urlForImage(image, 900);
+                                const full = urlForImage(image, 2400);
+                                if (!thumb?.src || !full?.src) return null;
 
                                 return (
                                     <a
                                         key={image.asset?._ref || `${works._key}-${index}`}
                                         data-fancybox="gallery"
-                                        href={path.src}
+                                        href={full.src}
+                                        data-width={String(full.width)}
+                                        data-height={String(full.height)}
                                         className={styles.shot}
                                     >
                                         <span className={styles.shotFrame}>
                                             <NextImage
-                                                src={path.src}
+                                                src={thumb.src}
                                                 alt={image.alt || works.title || ''}
                                                 className={styles.shotImage}
-                                                width={path.width}
-                                                height={path.height}
+                                                width={thumb.width}
+                                                height={thumb.height}
                                                 sizes="418px"
                                             />
                                         </span>

@@ -17,5 +17,6 @@ export const options: Options = {
     },
     Images: {
         zoom: false,
+        initialSize: 'fit',
     },
 };

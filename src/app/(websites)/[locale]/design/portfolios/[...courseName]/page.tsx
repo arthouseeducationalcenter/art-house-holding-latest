@@ -16,11 +16,15 @@ interface Props {
     params: {
         locale: string;
         courseName: string;
-    }
+    };
+    searchParams: {
+        name?: string | string[];
+    };
 };
 
 export default async function Page({
-    params: { locale, courseName }
+    params: { locale, courseName },
+    searchParams,
 }: Readonly<Props>) {
     const decodedQuery = decodeURIComponent(courseName[0]);
     const course = await getCourseBySlug(locale, decodedQuery);
@@ -29,7 +33,12 @@ export default async function Page({
         notFound()
     }
 
-    return (<Home data={course}/>);
+    const rawName = Array.isArray(searchParams.name)
+        ? searchParams.name[0]
+        : searchParams.name;
+    const initialKey = rawName ? decodeURIComponent(rawName) : null;
+
+    return <Home data={course} initialKey={initialKey} />;
 };
 
 

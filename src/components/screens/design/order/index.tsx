@@ -11,7 +11,7 @@ import { designFont } from '@/src/constants/font';
 
 import { urlForImage } from '@/sanity/imageUrlBuilder';
 import { ImagePath } from '@/src/types/general';
-import { getPortfolioItemKey } from '@/src/utils/portfolio-item-key';
+import { getPortfolioItemKeyFromLocation } from '@/src/utils/portfolio-item-key';
 
 import cn from 'classnames';
 
@@ -28,7 +28,7 @@ const Home = ({ data }: Readonly<Props>) => {
     const [order, setOrder] = useState<ORDER[]>([]);
 
     useEffect(() => {
-        let nameFromParams = getPortfolioItemKey(searchParams);
+        let nameFromParams = getPortfolioItemKeyFromLocation(searchParams);
 
         if (!nameFromParams) {
             nameFromParams = localStorage.getItem('name');

@@ -139,7 +139,7 @@ const Portfolios = ({ courses }: Readonly<Props>) => {
                     <ul className={styles.grid} aria-busy={loadingMore}>
                         {shown.map(({ course, project }) => {
                             const image = project.image ? urlForImage(project.image, 900) : undefined;
-                            const href = `/${locale}${Pages.DESIGN_PORTFOLIOS}/${encodeURIComponent(course.slug)}#${encodeURIComponent(project._key)}`;
+                            const href = `/${locale}${Pages.DESIGN_PORTFOLIOS}/${encodeURIComponent(course.slug)}?name=${encodeURIComponent(project._key)}`;
 
                             return (
                                 <li key={project._key} className={styles.gridItem}>

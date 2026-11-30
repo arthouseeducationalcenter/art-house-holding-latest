@@ -1,7 +1,7 @@
 import { Pages } from '@/src/constants/pages';
 
 export function portfolioHref(courseSlug: string, portfolioKey: string) {
-    return `${Pages.DESIGN_PORTFOLIOS}/${encodeURIComponent(courseSlug)}#${encodeURIComponent(portfolioKey)}`;
+    return `${Pages.DESIGN_PORTFOLIOS}/${encodeURIComponent(courseSlug)}?name=${encodeURIComponent(portfolioKey)}`;
 }
 
 export function mapPortfolioToProjectItem(
