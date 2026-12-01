@@ -14,11 +14,7 @@ export const sendEmail = async (data) => {
             throw new Error('Missing required fields');
         }
 
-        // Test SMTP connection first
-        const isConnected = await testConnection();
-        if (!isConnected) {
-            throw new Error('SMTP connection failed. Please check your email configuration.');
-        }
+        await testConnection();
 
         // Dynamically generate HTML content based on the actual data structure
         const generateFormFieldsHTML = (formData) => {
@@ -79,8 +75,10 @@ export const sendEmail = async (data) => {
 
     } catch (error) {        
         let errorMessage = error.message;
-        if (error.code === 'EAUTH') {
-            errorMessage = 'Authentication failed. Please check your email credentials.';
+        if (error.code === 'EAUTH' || error.responseCode === 535) {
+            errorMessage = 'Gmail rejected the mailbox login. Create a new App Password and update NEXT_NODEMAILER_PW.';
+        } else if (error.code === 'EMISCONFIG') {
+            errorMessage = 'Email is not configured. Set NEXT_NODEMAILER_EMAIL and NEXT_NODEMAILER_PW in .env.';
         } else if (error.code === 'ECONNECTION') {
             errorMessage = 'Connection failed. Please check your internet connection and email server settings.';
         } else if (error.code === 'ETIMEDOUT') {

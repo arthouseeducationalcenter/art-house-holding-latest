@@ -5,9 +5,8 @@
 
 ## Installation
 
-   1. **Clone the repository:** git clone https://github.com/MiqayelChaloyan/art-house-holding
-   2. **Install dependencies:** npm install
-   3. **Run the application:** npm run dev
+   1. **Install dependencies:** npm install
+   2. **Run the application:** npm run dev
 
 
 ### Technologies Used
