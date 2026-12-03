@@ -32,20 +32,48 @@ const AboutBlock = () => (
     </div>
 );
 
-const RatingBlock = () => (
-    <div className={styles.rating}>
-        <Bar className={styles.ratingTitle} />
-        <div className={styles.ratingCard}>
-            {Array.from({ length: 4 }).map((_, index) => (
-                <Bar
-                    key={index}
-                    className={cn(styles.line, index === 3 && styles.lineShort)}
-                />
-            ))}
-            <Bar className={styles.avatar} />
-            <Bar className={styles.progressMeta} />
-        </div>
-    </div>
+const HomeBlock = () => (
+    <>
+        <section className={styles.hero}>
+            <div className={styles.heroRow}>
+                <span className={styles.clock} />
+                <div className={styles.heroCenter}>
+                    <span className={styles.logo} />
+                    <Bar className={styles.heroText} />
+                </div>
+                <span className={styles.flash} />
+            </div>
+        </section>
+        <section className={styles.branches}>
+            <div className={styles.branchCards}>
+                {Array.from({ length: 3 }).map((_, index) => (
+                    <div key={index} className={styles.branchCard}>
+                        <span className={styles.branchLogo} />
+                        <Bar className={styles.branchLine} />
+                        <Bar className={cn(styles.branchLine, styles.branchLineShort)} />
+                    </div>
+                ))}
+            </div>
+        </section>
+        <section className={styles.progress}>
+            <div className={styles.progressRow}>
+                {Array.from({ length: 4 }).map((_, index) => (
+                    <div key={index} className={styles.progressItem}>
+                        <span className={styles.progressCircle} />
+                        <Bar className={styles.progressLabel} />
+                    </div>
+                ))}
+            </div>
+        </section>
+        <section className={styles.partners}>
+            <Bar className={styles.partnersTitle} />
+            <div className={styles.partnerRow}>
+                {Array.from({ length: 5 }).map((_, index) => (
+                    <Bar key={index} className={styles.partnerLogo} />
+                ))}
+            </div>
+        </section>
+    </>
 );
 
 const renderVariant = (variant: ArtHouseSkeletonVariant) => {
@@ -54,17 +82,12 @@ const renderVariant = (variant: ArtHouseSkeletonVariant) => {
             return <AboutBlock />;
         case 'home':
         default:
-            return (
-                <>
-                    <AboutBlock />
-                    <RatingBlock />
-                </>
-            );
+            return <HomeBlock />;
     }
 };
 
 const ArtHouseSkeleton = ({ variant = 'home' }: Readonly<Props>) => (
-    <main className={styles.page} aria-busy="true" aria-label="Loading">
+    <main className={cn(styles.page, variant === 'home' && styles.homePage)} aria-busy="true" aria-label="Loading">
         {renderVariant(variant)}
     </main>
 );

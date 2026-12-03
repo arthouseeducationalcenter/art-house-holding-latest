@@ -1,3 +1,8 @@
+$wall: '../../../../../public/assets/images/art-house/wall.png'
+$logo: '../../../../../public/assets/images/art-house/artHouseLogo.png'
+$flash: '../../../../../public/assets/images/art-house/flashLight.png'
+$branchesBg: '../../../../../public/assets/images/art-house/background.png'
+
 @keyframes shimmer
 	0%
 		background-position: 200% 0
@@ -9,6 +14,9 @@
 	background: #ffffff
 	color: #111111
 
+.homePage
+	background: #ffffff
+
 .bar
 	display: block
 	flex-shrink: 0
@@ -19,9 +27,277 @@
 	@media (prefers-reduced-motion: reduce)
 		animation: none
 
-.progressMeta
-	width: 72px
-	height: 12px
+.hero
+	background-image: url($wall)
+	background-repeat: repeat
+	background-size: inherit
+	background-position: center
+	height: 647px
+	padding-top: 48px
+	@media screen and (max-width: 1536px)
+		height: 647px
+		padding-top: 108px
+	@media screen and (max-width: 1280px)
+		height: 534px
+		padding-top: 108px
+	@media screen and (max-width: 1024px)
+		padding-top: 79px
+		height: 420px
+	@media screen and (max-width: 768px)
+		height: 550px
+		padding-top: 101px
+	@media screen and (max-width: 475px)
+		height: 600px
+		padding-top: 135px
+
+.heroRow
+	display: flex
+	flex-wrap: wrap
+	justify-content: space-between
+	align-items: center
+	width: min(1320px, calc(100% - 48px))
+	margin: 0 auto
+	padding: 60px 0 0
+	@media screen and (max-width: 1536px)
+		padding: 0
+	@media screen and (max-width: 768px)
+		display: grid
+		justify-content: center
+		margin-top: 0
+		gap: 16px
+
+.clock
+	display: block
+	width: 350px
+	height: 350px
+	border-radius: 50%
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 25%, rgba(255, 255, 255, 0.85) 37%, rgba(255, 255, 255, 0.55) 63%)
+	background-size: 200% 100%
+	animation: shimmer 1.4s ease-in-out infinite
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12)
+	@media screen and (max-width: 1536px)
+		width: 320px
+		height: 320px
+	@media screen and (max-width: 1280px)
+		width: 195px
+		height: 188px
+	@media screen and (max-width: 768px)
+		width: 289px
+		height: 289px
+		margin: 0 auto
+	@media screen and (max-width: 640px)
+		width: 240px
+		height: 240px
+
+.heroCenter
+	display: flex
+	flex-direction: column
+	align-items: flex-start
+	gap: 8px
+	@media screen and (max-width: 768px)
+		align-items: center
+
+.logo
+	display: block
+	width: 350px
+	height: 120px
+	background-image: url($logo)
+	background-repeat: no-repeat
+	background-size: contain
+	background-position: center
+	@media screen and (max-width: 1536px)
+		width: 308px
+		height: 80px
+	@media screen and (max-width: 1280px)
+		width: 195px
+		height: 50px
+	@media screen and (max-width: 768px)
+		width: 200px
+		height: 52px
+
+.heroText
+	width: min(280px, 70%)
+	height: 28px
+	background: linear-gradient(90deg, rgba(178, 27, 27, 0.28) 25%, rgba(178, 27, 27, 0.5) 37%, rgba(178, 27, 27, 0.28) 63%)
+	background-size: 200% 100%
+
+.flash
+	display: block
+	width: 290px
+	height: 470px
+	background-image: url($flash)
+	background-repeat: no-repeat
+	background-size: contain
+	background-position: right
+	@media screen and (max-width: 1536px)
+		width: 350px
+		height: 500px
+	@media screen and (max-width: 1280px)
+		width: 280px
+		height: 309px
+	@media screen and (max-width: 1024px)
+		width: 200px
+		height: 309px
+	@media screen and (max-width: 768px)
+		display: none
+
+.branches
+	background-image: url($branchesBg)
+	background-repeat: round
+	background-size: cover
+	background-position: top
+	height: 700px
+	display: flex
+	align-items: center
+	position: relative
+	bottom: 35px
+	@media screen and (max-width: 1280px)
+		height: 580px
+	@media screen and (max-width: 1024px)
+		height: 400px
+	@media screen and (max-width: 768px)
+		background-color: rgb(95, 95, 95)
+		background-image: none
+		top: 0
+		bottom: 0
+		height: auto
+		min-height: 519px
+		padding: 48px 0
+
+.branchCards
+	display: flex
+	justify-content: space-between
+	width: min(980px, calc(100% - 48px))
+	margin: 0 auto
+	@media screen and (max-width: 768px)
+		flex-direction: column
+		align-items: center
+		gap: 24px
+
+.branchCard
+	display: flex
+	flex-direction: column
+	align-items: center
+	width: 220px
+	height: 350px
+	padding: 28px 16px
+	border: 2px solid #b21b1b
+	border-radius: 20px
+	background: #ffffff
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16)
+	@media screen and (max-width: 1280px)
+		width: 170px
+		height: 290px
+	@media screen and (max-width: 1024px)
+		width: 130px
+		height: 220px
+	@media screen and (max-width: 768px)
+		width: 220px
+		height: 350px
+
+.branchLogo
+	width: 131px
+	height: 131px
+	margin-bottom: 27px
+	border-radius: 70px
+	background: #b21b1b
+	@media screen and (max-width: 1280px)
+		width: 120px
+		height: 120px
+	@media screen and (max-width: 1024px)
+		width: 85px
+		height: 85px
+		margin-bottom: 16px
+	@media screen and (max-width: 768px)
+		width: 131px
+		height: 131px
+		margin-bottom: 27px
+
+.branchLine
+	width: 72%
+	height: 16px
+	margin-top: 10px
+
+.branchLineShort
+	width: 48%
+
+.progress
+	position: relative
+	height: 470px
+	background: #ffffff
+	@media screen and (max-width: 1280px)
+		height: 330px
+	@media screen and (max-width: 1024px)
+		height: 280px
+	@media screen and (max-width: 768px)
+		height: auto
+		padding: 40px 0 64px
+
+.progressRow
+	display: flex
+	justify-content: space-between
+	width: min(1100px, calc(100% - 48px))
+	margin: 0 auto
+	padding-top: 120px
+	@media screen and (max-width: 1024px)
+		padding-top: 60px
+	@media screen and (max-width: 768px)
+		flex-direction: column
+		align-items: center
+		gap: 28px
+		padding-top: 10px
+
+.progressItem
+	display: flex
+	flex-direction: column
+	align-items: center
+	gap: 16px
+
+.progressCircle
+	width: 222px
+	height: 222px
+	border-radius: 50%
+	background: #b21b1b
+	box-shadow: 10px 12px 12px -6px #00000052
+	@media screen and (max-width: 1536px)
+		width: 190px
+		height: 190px
+	@media screen and (max-width: 1280px)
+		width: 130px
+		height: 130px
+	@media screen and (max-width: 1024px)
+		width: 100px
+		height: 100px
+	@media screen and (max-width: 768px)
+		width: 150px
+		height: 145px
+
+.progressLabel
+	width: 88px
+	height: 14px
+
+.partners
+	width: 100%
+	padding: 0 24px 100px
+
+.partnersTitle
+	width: min(280px, 50%)
+	height: 48px
+	margin: 0 auto 28px
+
+.partnerRow
+	display: flex
+	justify-content: center
+	align-items: center
+	flex-wrap: wrap
+	gap: 32px
+	width: min(1100px, 100%)
+	margin: 0 auto
+
+.partnerLogo
+	width: 140px
+	height: 64px
+	border-radius: 12px
 
 .about
 	padding: 120px clamp(20px, 6vw, 96px) 64px
@@ -58,29 +334,3 @@
 	width: 100%
 	aspect-ratio: 4 / 3
 	border-radius: 12px
-
-.rating
-	padding: 48px clamp(20px, 6vw, 96px) 80px
-
-.ratingTitle
-	width: 180px
-	height: 28px
-	margin: 0 auto 28px
-
-.ratingCard
-	width: min(720px, 100%)
-	margin: 0 auto
-	padding: 40px 32px
-	border-radius: 20px
-	border: 1px solid #ececec
-	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06)
-	display: flex
-	flex-direction: column
-	align-items: center
-	gap: 14px
-
-.avatar
-	width: 56px
-	height: 56px
-	border-radius: 50%
-	margin-top: 8px
