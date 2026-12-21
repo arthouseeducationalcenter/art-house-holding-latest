@@ -286,17 +286,21 @@ $languageHeroBg: '../../../../../public/assets/images/language/background.png'
     z-index: 1
 
 .section[data-variant='language'] .heroEyebrow
-    display: block
-    margin: 0
-    font-size: 14px
-    font-weight: 700
-    letter-spacing: 0.2em
-    text-transform: uppercase
-    color: #F9CC48
+    display: none
+
+.section[data-variant='language'] .heroLogo
+    display: flex
+    justify-content: center
+    margin: 8px auto 24px
+    svg
+        width: 255.53px
+        height: 80px
+    @media screen and (max-width: 1280px)
+        svg
+            width: 150px
+            height: 80px
     @media screen and (max-width: 768px)
-        font-size: 12px
-        letter-spacing: 0.16em
-        line-height: 1.5
+        margin: 4px auto 18px
 
 .section[data-variant='language'] .hero .category
     display: inline-block

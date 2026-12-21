@@ -16,6 +16,10 @@ import StickySidebar from '../StickySidebar';
 import { PortableText } from '@portabletext/react';
 import components from '@/src/helpers/PortableTextComponents';
 
+import Logo from '@/src/lib/icons/language/Logo';
+
+import colors from '@/src/themes';
+
 import cn from 'classnames';
 
 import styles from './styles.module.sass';
@@ -34,8 +38,9 @@ const Main = ({ siteKey, config, post, similarPosts, shareUrl }: Readonly<Props>
     const textsT = useTranslations('texts');
     const imagePath = post.featuredImagePath;
     const isDesign = siteKey === 'design';
-    const hasDarkHero = !isDesign && Boolean(config.heroEyebrowKey);
+    const hasDarkHero = !isDesign && Boolean(config.heroEyebrowKey || config.heroLogo);
     const heroEyebrowKey = config.heroEyebrowKey;
+    const heroLogoLabel = heroEyebrowKey ? textsT(heroEyebrowKey) : 'Art House Language Center';
 
     const backLink = (
         <BlogBackLink
@@ -69,12 +74,17 @@ const Main = ({ siteKey, config, post, similarPosts, shareUrl }: Readonly<Props>
                     <Container className='container'>
                         <div className={styles.heroTop}>
                             {backLink}
-                            {heroEyebrowKey && (
+                            {heroEyebrowKey && !config.heroLogo && (
                                 <span className={cn(styles.heroEyebrow, config.bodyFont.className)}>
                                     {textsT(heroEyebrowKey)}
                                 </span>
                             )}
                         </div>
+                        {config.heroLogo && (
+                            <span className={styles.heroLogo} aria-label={heroLogoLabel}>
+                                <Logo width={255.53} height={80} fill={colors.yellow} />
+                            </span>
+                        )}
                         <div className={styles.heroMeta}>
                             {postMeta}
                         </div>

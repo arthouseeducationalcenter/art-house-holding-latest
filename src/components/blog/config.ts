@@ -13,6 +13,7 @@ export interface BlogSiteConfig {
     titleFont: { className: string };
     bodyFont: { className: string };
     heroEyebrowKey?: string;
+    heroLogo?: boolean;
 };
 
 export const BLOG_SITE_CONFIG: Record<BlogSiteKey, BlogSiteConfig> = {
@@ -45,5 +46,6 @@ export const BLOG_SITE_CONFIG: Record<BlogSiteKey, BlogSiteConfig> = {
         titleFont: Arial,
         bodyFont: Calibri,
         heroEyebrowKey: 'language-center-title',
+        heroLogo: true,
     },
 };

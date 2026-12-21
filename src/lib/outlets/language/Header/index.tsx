@@ -157,6 +157,9 @@ const Header = ({ locale }: IHeaderProps) => {
                         <Logo width={150} height={80} fill={colors.white} />
                     </div>
                 </nav>
+                <div className={styles.stickySwitcher}>
+                    <LocalSwitcher activeColor={colors.yellow} color={colors.white} />
+                </div>
                 <div className={styles.menuMobile}>
                     <button
                         className={cn(

@@ -60,12 +60,40 @@ $imagePath: '../../../../../public/assets/images/language/background.png'
 		z-index: 999
 		background-color: #006ED2
 		height: 70px
+		.stickySwitcher
+			display: flex
+		.nav
+			padding-right: 220px
+			@media screen and (max-width: 1280px)
+				padding-right: 180px
+			@media screen and (max-width: 1024px)
+				padding-right: 150px
+			@media screen and (max-width: 768px)
+				padding-right: 140px
+			@media screen and (max-width: 600px)
+				padding-right: 0
 		@media screen and (max-width: 600px)
 			position: relative
 			height: auto
+			.stickySwitcher
+				display: none
 
 .boundary
 	height: 70px
+	position: relative
+
+.stickySwitcher
+	display: none
+	align-items: center
+	position: absolute
+	top: 0
+	right: 28px
+	height: 70px
+	z-index: 2
+	@media screen and (max-width: 1024px)
+		right: 16px
+	@media screen and (max-width: 600px)
+		display: none !important
 
 .isSticky
 	font-size: 15px
@@ -76,6 +104,18 @@ $imagePath: '../../../../../public/assets/images/language/background.png'
 	z-index: 999
 	height: 70px
 	transition: background  0.8s linear
+	.stickySwitcher
+		display: flex
+	.nav
+		padding-right: 220px
+		@media screen and (max-width: 1280px)
+			padding-right: 180px
+		@media screen and (max-width: 1024px)
+			padding-right: 150px
+		@media screen and (max-width: 768px)
+			padding-right: 140px
+		@media screen and (max-width: 600px)
+			padding-right: 0
 	/* @xs */
 	@media screen and (max-width: 600px)
 		height: 100vh

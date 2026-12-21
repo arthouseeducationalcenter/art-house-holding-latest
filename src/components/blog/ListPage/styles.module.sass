@@ -102,17 +102,21 @@ $languageHeroBg: '../../../../public/assets/images/language/background.png'
     z-index: 1
 
 .section[data-variant='language'] .eyebrow
-    display: block
-    margin: 0 auto 16px
-    text-align: center
-    font-size: 14px
-    font-weight: 700
-    letter-spacing: 0.2em
-    text-transform: uppercase
-    color: #F9CC48
+    display: none
+
+.section[data-variant='language'] .eyebrowLogo
+    display: flex
+    justify-content: center
+    margin: 0 auto 20px
+    svg
+        width: 255.53px
+        height: 80px
+    @media screen and (max-width: 1280px)
+        svg
+            width: 150px
+            height: 80px
     @media screen and (max-width: 768px)
-        font-size: 12px
-        letter-spacing: 0.16em
+        margin-bottom: 14px
 
 .section[data-variant='language'] .title
     color: #FFFFFF

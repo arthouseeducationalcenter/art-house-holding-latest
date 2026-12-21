@@ -43,7 +43,11 @@ const BlogDetailSkeleton = ({ siteKey }: Readonly<Props>) => {
                                 <Block tone="hero" width={30} height={30} className={styles.backIcon} />
                                 <Block tone="hero" height={14} width={72} />
                             </div>
-                            <Block tone="hero" height={14} width={200} />
+                            {siteKey === 'language' ? (
+                                <Block tone="hero" height={56} width={200} className={styles.languageLogo} />
+                            ) : (
+                                <Block tone="hero" height={14} width={200} />
+                            )}
                         </div>
                         <div className={styles.detailHeroMeta}>
                             <Block tone="hero" height={36} width={120} />

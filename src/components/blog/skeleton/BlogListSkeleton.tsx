@@ -59,7 +59,11 @@ const BlogListSkeleton = ({ siteKey, count = 6 }: Readonly<Props>) => {
                             </>
                         ) : (
                             <>
-                                <Block tone="hero" height={14} width={220} />
+                                {siteKey === 'language' ? (
+                                    <Block tone="hero" height={64} width={220} className={styles.languageLogo} />
+                                ) : (
+                                    <Block tone="hero" height={14} width={220} />
+                                )}
                                 <Block tone="hero" height={siteKey === 'language' ? 56 : 48} width="min(560px, 72%)" />
                                 <Block tone="hero" height={20} width="min(420px, 52%)" />
                             </>

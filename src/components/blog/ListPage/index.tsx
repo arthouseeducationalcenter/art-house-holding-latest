@@ -11,6 +11,9 @@ import PostCard from '@/src/components/blog/PostCard';
 
 import { TitleLine } from '@/src/components/screens/design/titlePeriod';
 import { designFont } from '@/src/constants/font';
+import Logo from '@/src/lib/icons/language/Logo';
+
+import colors from '@/src/themes';
 
 import cn from 'classnames';
 
@@ -62,11 +65,15 @@ const ListPage = ({ siteKey, posts, section }: Readonly<Props>) => {
                         />
                     </div>
                     <div className={styles.header}>
-                        {eyebrow && (
+                        {config.heroLogo ? (
+                            <span className={styles.eyebrowLogo} aria-label={eyebrow || 'Art House Language Center'}>
+                                <Logo width={255.53} height={80} fill={colors.yellow} />
+                            </span>
+                        ) : eyebrow ? (
                             <span className={cn(styles.eyebrow, config.bodyFont.className)}>
                                 {eyebrow}
                             </span>
-                        )}
+                        ) : null}
                         {siteKey === 'design' && sectionTitle ? (
                             <h1 className={cn(styles.title, styles.designTitle, designFont.serif)}>
                                 <span>{sectionTitle}</span>
